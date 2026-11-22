@@ -16,7 +16,7 @@ public class Boat implements Vehicle {
 
     public void setBoatLength(int boatLength) throws BoatException {
         if (boatLength < VehicleConstants.MINEBOATLENGTH || boatLength > VehicleConstants.MAXBOATLENGTH) {
-            throw new BoatException("Invalid boat size");
+            throw new BoatException("Invalid boat length: " + boatLength);
         }
         this.boatLength = boatLength;
     }
@@ -46,7 +46,7 @@ public class Boat implements Vehicle {
 
     @Override
     public String toString() {
-        return "Boat - Length: " + boatLength + ", Power Source: " + powerSource;
+        return "Boat(boatLength=" + boatLength  + ",powerSource=" + powerSource + ")";
     }
 
     @Override
@@ -62,6 +62,12 @@ public class Boat implements Vehicle {
         // cast other into Boat object
         Boat otherBoat = (Boat) other;
         return this.powerSource == otherBoat.powerSource && this.boatLength == otherBoat.boatLength;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = 31 * boatLength + powerSource.hashCode();
+        return result;
     }
 
 }

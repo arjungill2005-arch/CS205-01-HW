@@ -33,7 +33,7 @@ public class Plane implements Vehicle {
 
     @Override
     public String toString() {
-        return "Plane - Power Source: " + powerSource;
+        return "Plane(powerSource=" + powerSource + ")";
     }
 
     @Override
@@ -48,5 +48,11 @@ public class Plane implements Vehicle {
 
         Plane otherPlane = (Plane) other;
         return this.powerSource == otherPlane.powerSource;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = 31 * powerSource.hashCode();
+        return result;
     }
 }

@@ -16,7 +16,7 @@ public class Car implements Vehicle {
 
     public void setEngineSize(int engineSize) throws CarException {
         if (engineSize < VehicleConstants.MINENGINESIZE || engineSize > VehicleConstants.MAXENGINESIZE) {
-            throw new CarException("Invalid engine size");
+            throw new CarException("Invalid engine size: " + engineSize);
         }
         this.engineSize = engineSize;
     }
@@ -46,7 +46,8 @@ public class Car implements Vehicle {
 
     @Override
     public String toString() {
-        return "Car - Engine Size: " + engineSize + ", Power Source: " + powerSource;
+        return "Car(engineSize=" + engineSize  + ",powerSource=" + powerSource + ")";
+
     }
 
     @Override
@@ -61,6 +62,12 @@ public class Car implements Vehicle {
         // cast
         Car otherCar = (Car) other;
         return this.powerSource == otherCar.powerSource && this.engineSize == otherCar.engineSize;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = 31 * engineSize + powerSource.hashCode();
+        return result;
     }
 
 }
