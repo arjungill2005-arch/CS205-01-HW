@@ -1,0 +1,15 @@
+1. What method(s) is/are invoked when adding to a HashMap.
+.put() method
+
+2. What methods were invoked when using the HashMap’s remove() and contains() methods?
+.remove() and containsKey() method
+
+3. What is meant by the statement: “ensure an object’s equals() and hashCode() methods are consistent”?
+if 2 objects are equal then they should have the same hashCode
+
+4. Explain the difference between the HashMap and Hashtable classes.
+HashMap is not thread safe and it allows for null values. Hashtable is thread safe and it does not allow for null values
+
+5. When using HashMap’s default constructor, what is the capacity of the hash table? Given this capacity
+and the number of key-value pair mappings, what is the load factor?
+the default capacity of 16 buckets, and the load factor is 0.75
