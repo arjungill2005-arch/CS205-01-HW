@@ -44,7 +44,7 @@ public class Owner {
 
     @Override
     public int hashCode() {
-        return this.name.hashCode() + yearOfBirth;
+        return (this.name.hashCode() + yearOfBirth) * 31;
     }
 
     @Override
