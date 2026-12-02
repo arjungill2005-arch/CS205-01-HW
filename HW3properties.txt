@@ -1,3 +1,3 @@
-LogFileName=HW3Output.txt
+LogFileName=HW3Part2Output.txt
 KeyValueDelimiter=:
 DelimiterBetweenOverAndVehicle=,

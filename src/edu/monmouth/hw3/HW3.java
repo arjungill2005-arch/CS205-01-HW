@@ -3,6 +3,9 @@ package edu.monmouth.hw3;
 import edu.monmouth.owner.Owner;
 import edu.monmouth.owner.OwnerException;
 import edu.monmouth.vehicle.*;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.NoSuchElementException;
 
 import java.io.*;
 import java.util.*;
@@ -247,6 +250,7 @@ public class HW3 {
     public static void main(String[] args) {
         // take 2 command line arguments If 2 command line arguments are not present, print a meaningful message to STDERR and exit with
         //a non-zero value.
+        Map<Owner, Vehicle> hashMap = null;
         try {
             if (args.length != HW3Constants.EXPECTED_ARGS_COUNT) {
                 System.err.println(HW3Constants.EXPECTED_ARGS_COUNT + " command arguments must be given");
@@ -260,7 +264,7 @@ public class HW3 {
 
             verifyAllVehicleTypesEqualsAndHashcode();
 
-            Map<Owner, Vehicle> hashMap = new HashMap<>();
+            hashMap = new HashMap<>();
 
             // the second command line argument (args[1]) specifies the name of the data file
             String dataFileName = args[1];
@@ -294,6 +298,24 @@ public class HW3 {
             System.out.println(e.getMessage());
             e.printStackTrace();
             System.exit(1);
+        }
+
+        System.out.println("Assignment 3 - Part 2:");
+
+        Deque<Owner> ownerStack = new ArrayDeque<>();
+        for (Owner currentOwner : hashMap.keySet()) {
+            ownerStack.push(currentOwner);
+            System.out.println("push " + currentOwner);
+        }
+
+        while (true) {
+            try {
+                Owner currentOwner = ownerStack.pop();
+                System.out.println(currentOwner);
+            } catch (NoSuchElementException e) {
+                System.out.println("All Owners have been popped");
+                break;
+            }
         }
 
     }
