@@ -1,6 +1,6 @@
 package edu.monmouth.vehicle;
 
-public class Plane implements Vehicle {
+public class Plane implements Vehicle, Comparable<Plane> {
 
     private PowerTypes powerSource;
 
@@ -54,5 +54,11 @@ public class Plane implements Vehicle {
     public int hashCode() {
         int result = 31 * powerSource.hashCode();
         return result;
+    }
+
+
+    @Override
+    public int compareTo(Plane other) {
+        return this.powerSource.compareTo(other.powerSource);
     }
 }

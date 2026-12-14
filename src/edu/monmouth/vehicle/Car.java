@@ -1,6 +1,6 @@
 package edu.monmouth.vehicle;
 
-public class Car implements Vehicle {
+public class Car implements Vehicle, Comparable<Car> {
 
     private int engineSize;
     private PowerTypes powerSource;
@@ -70,4 +70,16 @@ public class Car implements Vehicle {
         return result;
     }
 
+    @Override
+    public int compareTo(Car other) {
+        if (this.engineSize > other.engineSize) {
+            return 1;
+        } else if (this.engineSize < other.engineSize) {
+            return -1;
+        } else {
+            return this.powerSource.compareTo(other.powerSource);
+        }
+    }
 }
+
+
