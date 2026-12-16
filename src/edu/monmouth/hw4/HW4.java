@@ -376,10 +376,25 @@ public class HW4 {
         treePlanePowerSource.addAll(planes);
         System.out.println(treePlanePowerSource);
 
+        System.out.println("Assignment 4 - In Class Part 2:");
+        Queue<Boat> boatQueue = new PriorityQueue<>(boats);
+        System.out.println("PriorityQueue contents: " + boatQueue);
 
+        try {
+            Boat boatInQueue = new Boat(PowerTypes.GASOLINE, 100);
+            Boat boatNotInQueue = new Boat(PowerTypes.GASOLINE, 110);
 
+            System.out.println("Queue contains " + boatInQueue + ": " + boatQueue.contains(boatInQueue));
+            System.out.println("Queue contains " + boatNotInQueue + ": " + boatQueue.contains(boatNotInQueue));
+        } catch (BoatException e) {
+            System.err.println(e.getMessage());
+            System.exit(HW4Constants.FAILED_VERIFICATION);
+        }
 
-
+        // 8
+        while (!boatQueue.isEmpty()) {
+            System.out.println("Polled: " + boatQueue.poll());
+        }
 
     }
 
